@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPERMARKET — Fresh Groceries, Electronics, Fashion &amp; Online Marketplace</title>
+  <meta name="description" content="SUPERMARKET: Buy and sell fresh groceries, fruits, vegetables, drinks, electronics, fashion, and household products online with fast delivery and WhatsApp support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-contacts">
+        <a href="tel:0112468343" class="top-contact-link" title="Call SUPERMARKET">
+          <span class="icon-badge">📞</span>
+          <span><strong data-i18n="top.phoneLabel">Phone:</strong> 0112468343</span>
+        </a>
+        <span class="top-divider">|</span>
+        <a href="https://wa.me/254707077121?text=Hello%20SUPERMARKET%2C%20I%20would%20like%20assistance." target="_blank" rel="noopener" class="top-contact-link whatsapp-top">
+          <span class="icon-badge">💬</span>
+          <span><strong data-i18n="top.whatsappLabel">WhatsApp:</strong> 0707077121</span>
+        </a>
+      </div>
+
+      <div class="top-promo" data-i18n="top.promo">
+        ✨ Free delivery on orders over $35 • Use code FRESH10 for 10% off!
+      </div>
+
+      <div class="top-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" id="lang-en">
+            <span class="flag">🇬🇧</span> <span>English</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="so" id="lang-so">
+            <span class="flag">🇸🇴</span> <span>Somali</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-header" id="main-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" data-nav="home" aria-label="SUPERMARKET Home">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="url(#logoGrad)" />
+            <path d="M10 13H13.5L16.5 26H29.5L32 16H15" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="30.5" r="2.2" fill="#FACC15" />
+            <circle cx="28" cy="30.5" r="2.2" fill="#FACC15" />
+            <path d="M22 10.5C22 10.5 24 8 26.5 9.5C28 10.4 26.5 13 24.5 13.5C22.5 14 22 10.5 22 10.5Z" fill="#FACC15" />
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SUPERMARKET</span>
+          <span class="brand-tag" data-i18n="brand.tagline">Fresh • Smart • Everyday</span>
+        </div>
+      </a>
+
+      <!-- Global Search -->
+      <form class="header-search" id="header-search-form" role="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="header-search-input"
+          placeholder="Search groceries, fruits, electronics, clothes..."
+          data-i18n-placeholder="search.placeholder"
+          autocomplete="off"
+        />
+        <button type="submit" class="search-submit-btn" data-i18n="search.button">Search</button>
+      </form>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="#products" class="nav-link" data-nav="products" data-i18n="nav.products">Products</a>
+        <a href="#shopping" class="nav-link" data-nav="shopping" data-i18n="nav.shopping">Online Shopping</a>
+        <a href="#sell" class="nav-link" data-nav="sell" data-i18n="nav.sell">Sell Products</a>
+        <a href="#about" class="nav-link" data-nav="about" data-i18n="nav.about">About &amp; Contact</a>
+      </nav>
+
+      <!-- User & Cart Controls -->
+      <div class="header-controls">
+        <button type="button" class="icon-pill-btn" id="account-btn" title="Account">
+          <span class="pill-icon">👤</span>
+          <span class="pill-label" id="account-btn-label" data-i18n="auth.signIn">Sign In</span>
+        </button>
+
+        <button type="button" class="cart-pill-btn" id="open-cart-drawer-btn" aria-label="Open shopping cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label" data-i18n="cart.label">Cart</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-panel" id="mobile-nav-panel">
+      <div class="container mobile-nav-inner">
+        <a href="#home" class="mobile-nav-link active" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="#products" class="mobile-nav-link" data-nav="products" data-i18n="nav.products">Products</a>
+        <a href="#shopping" class="mobile-nav-link" data-nav="shopping" data-i18n="nav.shopping">Online Shopping</a>
+        <a href="#sell" class="mobile-nav-link" data-nav="sell" data-i18n="nav.sell">Sell Products</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about" data-i18n="nav.about">About &amp; Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main">
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view active" aria-labelledby="home-hero-title">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content fade-in-up">
+            <div class="hero-pill">
+              <span class="pulse-dot"></span>
+              <span data-i18n="home.heroPill">Welcome to SUPERMARKET • Online &amp; Fresh Daily</span>
+            </div>
+            <h1 id="home-hero-title" class="hero-title" data-i18n="home.heroTitle">
+              Fresh Groceries &amp; Everyday Essentials Delivered Fast
+            </h1>
+            <p class="hero-subtitle" data-i18n="home.heroSubtitle">
+              Shop organic fruits, pantry staples, chilled beverages, smart electronics, stylish fashion, and household essentials—or register as a seller and grow your store with us.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" data-nav="products">
+                <span data-i18n="home.shopNow">Shop Now</span> <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn btn-yellow btn-lg" data-nav="sell">
+                <span data-i18n="home.sellWithUs">Sell Products</span> <span>🏪</span>
+              </button>
+              <a href="https://wa.me/254707077121?text=Hello%20SUPERMARKET%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">
+                <span>💬</span> <span data-i18n="home.whatsappOrder">WhatsApp Order</span>
+              </a>
+            </div>
+            <div class="hero-trust-row">
+              <div class="trust-chip"><span>🚚</span> <span data-i18n="home.trustDelivery">Express 1-Hr Delivery</span></div>
+              <div class="trust-chip"><span>🥬</span> <span data-i18n="home.trustFresh">100% Farm Fresh</span></div>
+              <div class="trust-chip"><span>🔒</span> <span data-i18n="home.trustSecure">Secure Checkout</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual fade-in-up delay-1">
+            <div class="hero-image-card">
+              <img src="image/hero-banner.jpg" alt="Fresh groceries, fruits, and beverages at SUPERMARKET" class="hero-banner-img" onerror="this.src='image/fruits-veg.jpg'" />
+              <div class="floating-badge badge-top">
+                <span class="badge-emoji">⚡</span>
+                <div>
+                  <strong data-i18n="home.flashBadgeTitle">Today's Deal</strong>
+                  <small data-i18n="home.flashBadgeSub">Up to 30% Off Fresh Picks</small>
+                </div>
+              </div>
+              <div class="floating-badge badge-bottom">
+                <span class="badge-emoji">⭐</span>
+                <div>
+                  <strong>4.9 / 5.0</strong>
+                  <small data-i18n="home.happyCustomers">12,500+ Happy Shoppers</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Offers Banner -->
+      <div class="container section-space-sm">
+        <div class="offers-strip">
+          <div class="offers-left">
+            <span class="offer-tag" data-i18n="home.specialOfferTag">SPECIAL OFFERS</span>
+            <h2 data-i18n="home.specialOfferTitle">Weekly Super Saver Deals — Extra 10% Off!</h2>
+            <p data-i18n="home.specialOfferDesc">Apply promo code <strong>FRESH10</strong> at checkout on groceries, fruits, drinks &amp; home essentials.</p>
+          </div>
+          <div class="offers-right">
+            <div class="countdown-box">
+              <div class="time-unit"><span id="cd-hours">08</span><small data-i18n="home.hrs">Hrs</small></div>
+              <span class="time-colon">:</span>
+              <div class="time-unit"><span id="cd-mins">42</span><small data-i18n="home.mins">Min</small></div>
+              <span class="time-colon">:</span>
+              <div class="time-unit"><span id="cd-secs">19</span><small data-i18n="home.secs">Sec</small></div>
+            </div>
+            <button type="button" class="btn btn-dark" id="copy-promo-btn" data-i18n="home.copyPromo">Copy FRESH10</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Product Categories -->
+      <section class="container section-space">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="home.catEyebrow">BROWSE AISLES</span>
+            <h2 class="section-title" data-i18n="home.catTitle">Popular Product Categories</h2>
+          </div>
+          <button type="button" class="link-btn" data-nav="products">
+            <span data-i18n="home.viewAll">View All Products</span> →
+          </button>
+        </div>
+
+        <div class="categories-grid" id="home-categories-grid">
+          <!-- Populated dynamically by ally.js -->
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section class="container section-space">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="home.featEyebrow">HANDPICKED FOR YOU</span>
+            <h2 class="section-title" data-i18n="home.featTitle">Featured Products &amp; Special Deals</h2>
+          </div>
+          <button type="button" class="btn btn-outline-primary" data-nav="products" data-i18n="home.exploreCatalog">
+            Explore Full Catalog
+          </button>
+        </div>
+
+        <div class="products-grid" id="home-featured-grid">
+          <!-- Populated dynamically by ally.js -->
+        </div>
+      </section>
+
+      <!-- Marketplace & Dual CTA Section -->
+      <section class="container section-space">
+        <div class="dual-promo-grid">
+          <div class="promo-card promo-green">
+            <span class="promo-icon">🛍️</span>
+            <h3 data-i18n="home.promoBuyTitle">Shop Everything in One Place</h3>
+            <p data-i18n="home.promoBuyDesc">From farm-fresh produce and cold drinks to smart gadgets and wardrobe staples—add to cart and track delivery live.</p>
+            <button type="button" class="btn btn-yellow" data-nav="shopping" data-i18n="home.goToCart">Go to Online Shopping</button>
+          </div>
+          <div class="promo-card promo-blue">
+            <span class="promo-icon">🏪</span>
+            <h3 data-i18n="home.promoSellTitle">Sell Your Products on SUPERMARKET</h3>
+            <p data-i18n="home.promoSellDesc">Are you a farmer, merchant, or brand? Register your seller store in seconds, upload product photos, and reach thousands of buyers.</p>
+            <button type="button" class="btn btn-primary" data-nav="sell" data-i18n="home.startSelling">Start Selling Today</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE 2: PRODUCTS ==================== -->
+    <section id="page-products" class="page-view" aria-labelledby="products-page-title">
+      <div class="page-banner banner-green">
+        <div class="container">
+          <span class="banner-badge" data-i18n="products.badge">ALL SUPERMARKET AISLES</span>
+          <h1 id="products-page-title" data-i18n="products.title">Fresh &amp; Quality Products</h1>
+          <p data-i18n="products.subtitle">Browse groceries, fruits &amp; vegetables, beverages, electronics, fashion, and household products.</p>
+        </div>
+      </div>
+
+      <div class="container section-space">
+        <!-- Filter & Search Controls -->
+        <div class="catalog-toolbar">
+          <div class="catalog-search-wrap">
+            <span>🔍</span>
+            <input
+              type="search"
+              id="catalog-search-input"
+              placeholder="Filter products by name or description..."
+              data-i18n-placeholder="products.searchPlaceholder"
+            />
+          </div>
+
+          <div class="catalog-sort-wrap">
+            <label for="catalog-sort-select" data-i18n="products.sortBy">Sort by:</label>
+            <select id="catalog-sort-select">
+              <option value="featured" data-i18n="sort.featured">Featured</option>
+              <option value="price-asc" data-i18n="sort.priceAsc">Price: Low to High</option>
+              <option value="price-desc" data-i18n="sort.priceDesc">Price: High to Low</option>
+              <option value="rating" data-i18n="sort.rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="category-pills" id="catalog-category-pills" role="tablist" aria-label="Product categories">
+          <!-- Populated dynamically by ally.js -->
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalog-count-label">Showing 0 products</span>
+          <button type="button" class="reset-filters-btn" id="reset-filters-btn" style="display:none;" data-i18n="products.resetFilters">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="catalog-products-grid">
+          <!-- Populated dynamically by ally.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ONLINE SHOPPING ==================== -->
+    <section id="page-shopping" class="page-view" aria-labelledby="shopping-page-title">
+      <div class="page-banner banner-blue">
+        <div class="container">
+          <span class="banner-badge" data-i18n="shopping.badge">CART • CHECKOUT • TRACKING</span>
+          <h1 id="shopping-page-title" data-i18n="shopping.title">Online Shopping &amp; Checkout</h1>
+          <p data-i18n="shopping.subtitle">Review your cart, choose delivery &amp; secure payment, and track your orders in real time.</p>
+        </div>
+      </div>
+
+      <div class="container section-space">
+        <!-- Sub-navigation tabs inside Online Shopping -->
+        <div class="shopping-tabs">
+          <button type="button" class="sub-tab-btn active" data-shopping-tab="cart-checkout" id="tab-cart-checkout">
+            <span>🛒</span> <span data-i18n="shopping.tabCart">Shopping Cart &amp; Checkout</span>
+            <span class="tab-pill" id="shopping-tab-count">0</span>
+          </button>
+          <button type="button" class="sub-tab-btn" data-shopping-tab="order-tracking" id="tab-order-tracking">
+            <span>📦</span> <span data-i18n="shopping.tabTracking">Order Tracking</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Cart & Checkout -->
+        <div id="shopping-panel-cart" class="shopping-panel active">
+          <div class="checkout-layout">
+            <!-- Left: Cart Items -->
+            <div class="cart-items-card card-surface">
+              <div class="card-head-row">
+                <h2 data-i18n="shopping.yourCart">Your Shopping Cart</h2>
+                <button type="button" class="text-danger-btn" id="clear-cart-btn" data-i18n="shopping.clearCart">Clear Cart</button>
+              </div>
+              <div id="page-cart-items-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Right: Order Summary & Checkout Form -->
+            <div class="checkout-sidebar">
+              <!-- Order Summary -->
+              <div class="card-surface summary-card">
+                <h3 data-i18n="shopping.orderSummary">Order Summary</h3>
+                <div class="promo-input-row">
+                  <input type="text" id="promo-code-input" placeholder="Promo code (e.g. FRESH10)" data-i18n-placeholder="shopping.promoPlaceholder" />
+                  <button type="button" class="btn btn-dark btn-sm" id="apply-promo-btn" data-i18n="shopping.apply">Apply</button>
+                </div>
+                <div class="summary-lines">
+                  <div class="summary-line">
+                    <span data-i18n="shopping.subtotal">Subtotal</span>
+                    <strong id="summary-subtotal">$0.00</strong>
+                  </div>
+                  <div class="summary-line">
+                    <span data-i18n="shopping.deliveryFee">Delivery Fee</span>
+                    <strong id="summary-delivery">$0.00</strong>
+                  </div>
+                  <div class="summary-line discount-line" id="summary-discount-row" style="display:none;">
+                    <span data-i18n="shopping.discount">Discount (FRESH10)</span>
+                    <strong id="summary-discount">-$0.00</strong>
+                  </div>
+                  <div class="summary-total">
+                    <span data-i18n="shopping.total">Total</span>
+                    <strong id="summary-total">$0.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Delivery & Payment Checkout Form -->
+              <form class="card-surface checkout-form-card" id="checkout-form">
+                <h3 data-i18n="shopping.deliveryDetails">Delivery Address &amp; Payment</h3>
+
+                <div class="form-group">
+                  <label for="chk-name" data-i18n="form.fullName">Full Name</label>
+                  <input type="text" id="chk-name" required placeholder="e.g. Amina Hassan" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="chk-phone" data-i18n="form.phone">Phone Number</label>
+                    <input type="tel" id="chk-phone" required placeholder="07XX XXX XXX" />
+                  </div>
+                  <div class="form-group">
+                    <label for="chk-city" data-i18n="form.city">City / District</label>
+                    <input type="text" id="chk-city" required placeholder="e.g. Central District" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="chk-address" data-i18n="form.streetAddress">Street Address &amp; Landmark</label>
+                  <input type="text" id="chk-address" required placeholder="Building, Apartment, Near..." />
+                </div>
+
+                <div class="form-group">
+                  <label data-i18n="shopping.deliveryOption">Delivery Option</label>
+                  <div class="radio-cards">
+                    <label class="radio-card active">
+                      <input type="radio" name="deliveryMethod" value="standard" checked />
+                      <div>
+                        <strong data-i18n="shopping.stdDelivery">Standard Delivery</strong>
+                        <small data-i18n="shopping.stdTime">2–4 Hours ($2.99, Free &gt;$35)</small>
+                      </div>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="deliveryMethod" value="express" />
+                      <div>
+                        <strong data-i18n="shopping.expDelivery">Express Delivery</strong>
+                        <small data-i18n="shopping.expTime">Under 60 Mins ($5.99)</small>
+                      </div>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="deliveryMethod" value="pickup" />
+                      <div>
+                        <strong data-i18n="shopping.pickup">Store Pickup</strong>
+                        <small data-i18n="shopping.pickupTime">Ready in 30 Mins (Free)</small>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label data-i18n="shopping.paymentMethod">Secure Payment Option</label>
+                  <div class="payment-options">
+                    <label class="pay-option active">
+                      <input type="radio" name="paymentMethod" value="mobile" checked />
+                      <span>📱</span>
+                      <span data-i18n="shopping.payMobile">Mobile Money (EVC / Zaad / M-Pesa)</span>
+                    </label>
+                    <label class="pay-option">
+                      <input type="radio" name="paymentMethod" value="card" />
+                      <span>💳</span>
+                      <span data-i18n="shopping.payCard">Debit / Credit Card</span>
+                    </label>
+                    <label class="pay-option">
+                      <input type="radio" name="paymentMethod" value="cod" />
+                      <span>💵</span>
+                      <span data-i18n="shopping.payCod">Cash on Delivery</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="payment-extra-mobile" class="payment-extra-box">
+                  <label for="chk-mobile-pay" data-i18n="shopping.mobilePayNum">Mobile Money Number</label>
+                  <input type="tel" id="chk-mobile-pay" placeholder="e.g. 0707077121" />
+                </div>
+
+                <div id="payment-extra-card" class="payment-extra-box" style="display:none;">
+                  <label for="chk-card-num" data-i18n="shopping.cardNum">Card Number (Encrypted SSL)</label>
+                  <input type="text" id="chk-card-num" placeholder="4532 •••• •••• 1234" maxlength="19" />
+                </div>
+
+                <div class="secure-note">
+                  <span>🔒</span>
+                  <span data-i18n="shopping.sslNote">256-bit SSL Secure Payment • Protected Buyer Guarantee</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="place-order-btn">
+                  <span data-i18n="shopping.placeOrder">Place Order Securely</span> ✓
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Order Tracking -->
+        <div id="shopping-panel-tracking" class="shopping-panel">
+          <div class="tracking-grid">
+            <div class="card-surface tracking-lookup-card">
+              <h2 data-i18n="tracking.title">Track Your Order</h2>
+              <p class="muted-text" data-i18n="tracking.subtitle">Enter your Order ID below to check live preparation and delivery status.</p>
+              <form id="track-order-form" class="track-search-row">
+                <input type="text" id="track-order-input" placeholder="e.g. SM-10482" required />
+                <button type="submit" class="btn btn-primary" data-i18n="tracking.trackBtn">Track Order</button>
+              </form>
+
+              <div id="tracked-order-display" class="tracked-order-box">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="card-surface recent-orders-card">
+              <h3 data-i18n="tracking.recentOrders">Your Recent Orders</h3>
+              <div id="recent-orders-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: SELL PRODUCTS ==================== -->
+    <section id="page-sell" class="page-view" aria-labelledby="sell-page-title">
+      <div class="page-banner banner-yellow">
+        <div class="container">
+          <span class="banner-badge" data-i18n="sell.badge">SELLER MARKETPLACE PORTAL</span>
+          <h1 id="sell-page-title" data-i18n="sell.title">Sell Your Products on SUPERMARKET</h1>
+          <p data-i18n="sell.subtitle">Register your store, upload product images, set prices, and manage inventory effortlessly.</p>
+        </div>
+      </div>
+
+      <div class="container section-space">
+        <!-- Seller Registration View (Shown if not registered as seller) -->
+        <div id="seller-onboarding-view" class="seller-onboarding-grid">
+          <div class="card-surface seller-benefits-card">
+            <span class="section-eyebrow" data-i18n="sell.whyBadge">GROW YOUR BUSINESS</span>
+            <h2 data-i18n="sell.whyTitle">Why Sell on SUPERMARKET?</h2>
+            <ul class="benefits-list">
+              <li><span>🚀</span> <div><strong data-i18n="sell.ben1Title">Instant Storefront</strong><p data-i18n="sell.ben1Desc">Go live immediately—your products appear directly in the main SUPERMARKET catalog.</p></div></li>
+              <li><span>📸</span> <div><strong data-i18n="sell.ben2Title">Easy Photo Upload</strong><p data-i18n="sell.ben2Desc">Upload crisp product photos from your phone or computer with live preview.</p></div></li>
+              <li><span>💰</span> <div><strong data-i18n="sell.ben3Title">Fast &amp; Secure Payouts</strong><p data-i18n="sell.ben3Desc">Receive earnings via Mobile Money or bank transfer with transparent tracking.</p></div></li>
+              <li><span>💬</span> <div><strong data-i18n="sell.ben4Title">Dedicated Seller Support</strong><p data-i18n="sell.ben4Desc">24/7 assistance via WhatsApp on 0707077121.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="card-surface seller-register-card">
+            <h2 data-i18n="sell.regTitle">Seller Store Registration</h2>
+            <p class="muted-text" data-i18n="sell.regSubtitle">Create your seller profile to unlock the Seller Dashboard.</p>
+            <form id="seller-register-form">
+              <div class="form-group">
+                <label for="seller-store-name" data-i18n="sell.storeName">Store / Business Name</label>
+                <input type="text" id="seller-store-name" required placeholder="e.g. Green Valley Farms" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="seller-owner-name" data-i18n="sell.ownerName">Owner Full Name</label>
+                  <input type="text" id="seller-owner-name" required placeholder="e.g. Ali Farah" />
+                </div>
+                <div class="form-group">
+                  <label for="seller-phone" data-i18n="form.phone">Phone / WhatsApp</label>
+                  <input type="tel" id="seller-phone" required placeholder="0707077121" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="seller-email" data-i18n="form.email">Email Address</label>
+                  <input type="email" id="seller-email" required placeholder="store@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="seller-specialty" data-i18n="sell.specialty">Main Category</label>
+                  <select id="seller-specialty">
+                    <option value="groceries" data-i18n="cat.groceries">Groceries &amp; Food</option>
+                    <option value="fruits" data-i18n="cat.fruits">Fruits &amp; Vegetables</option>
+                    <option value="drinks" data-i18n="cat.drinks">Drinks &amp; Beverages</option>
+                    <option value="electronics" data-i18n="cat.electronics">Electronics</option>
+                    <option value="clothes" data-i18n="cat.clothes">Clothes &amp; Fashion</option>
+                    <option value="household" data-i18n="cat.household">Household Products</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="sell.regSubmit">
+                Register &amp; Open Seller Dashboard
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Seller Dashboard View (Shown once registered) -->
+        <div id="seller-dashboard-view" style="display:none;">
+          <div class="seller-top-bar card-surface">
+            <div>
+              <span class="verified-pill">✓ <span data-i18n="sell.verifiedSeller">Verified Seller</span></span>
+              <h2 id="dash-store-name">My Store</h2>
+              <p class="muted-text" id="dash-store-meta"></p>
+            </div>
+            <div class="seller-top-actions">
+              <button type="button" class="btn btn-outline-primary btn-sm" id="seller-logout-btn" data-i18n="sell.switchStore">Switch / Edit Store</button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-icon">📦</span>
+              <div>
+                <small data-i18n="sell.kpiProducts">Listed Products</small>
+                <strong id="kpi-total-products">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon">✅</span>
+              <div>
+                <small data-i18n="sell.kpiActive">Active Listings</small>
+                <strong id="kpi-active-products">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon">📊</span>
+              <div>
+                <small data-i18n="sell.kpiStock">Total Units in Stock</small>
+                <strong id="kpi-total-stock">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon">💵</span>
+              <div>
+                <small data-i18n="sell.kpiValue">Inventory Value</small>
+                <strong id="kpi-inventory-value">$0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="seller-workspace-grid">
+            <!-- Add / Edit Product Form -->
+            <div class="card-surface seller-form-card">
+              <div class="card-head-row">
+                <h3 id="seller-form-heading" data-i18n="sell.addProductTitle">Add New Product</h3>
+                <button type="button" class="text-btn" id="cancel-edit-product-btn" style="display:none;" data-i18n="sell.cancelEdit">Cancel Edit</button>
+              </div>
+              <form id="seller-product-form">
+                <input type="hidden" id="sp-edit-id" value="" />
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                  <label data-i18n="sell.uploadImage">Product Image</label>
+                  <div class="image-upload-zone" id="image-upload-zone">
+                    <input type="file" id="sp-image-file" accept="image/*" />
+                    <div id="image-upload-placeholder">
+                      <span class="upload-emoji">📷</span>
+                      <p data-i18n="sell.uploadHint">Click or drag &amp; drop product photo here</p>
+                      <small data-i18n="sell.uploadFormats">PNG, JPG, WEBP supported</small>
+                    </div>
+                    <img id="sp-image-preview" src="" alt="Product preview" style="display:none;" />
+                  </div>
+                  <div class="quick-sample-imgs">
+                    <span data-i18n="sell.orSampleImg">Or quick sample:</span>
+                    <button type="button" class="sample-img-btn" data-sample="image/fruits-veg.jpg">🍎</button>
+                    <button type="button" class="sample-img-btn" data-sample="image/groceries-staples.jpg">🌾</button>
+                    <button type="button" class="sample-img-btn" data-sample="image/drinks-beverages.jpg">🥤</button>
+                    <button type="button" class="sample-img-btn" data-sample="image/electronics-tech.jpg">🎧</button>
+                    <button type="button" class="sample-img-btn" data-sample="image/clothes-fashion.jpg">👕</button>
+                    <button type="button" class="sample-img-btn" data-sample="image/household-essentials.svg">🧴</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="sp-name" data-i18n="sell.prodName">Product Name</label>
+                  <input type="text" id="sp-name" required placeholder="e.g. Organic Somali Honey 500g" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="sp-category" data-i18n="sell.prodCategory">Category</label>
+                    <select id="sp-category" required>
+                      <option value="groceries" data-i18n="cat.groceries">Groceries &amp; Food</option>
+                      <option value="fruits" data-i18n="cat.fruits">Fruits &amp; Vegetables</option>
+                      <option value="drinks" data-i18n="cat.drinks">Drinks &amp; Beverages</option>
+                      <option value="electronics" data-i18n="cat.electronics">Electronics</option>
+                      <option value="clothes" data-i18n="cat.clothes">Clothes &amp; Fashion</option>
+                      <option value="household" data-i18n="cat.household">Household Products</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="sp-price" data-i18n="sell.prodPrice">Price ($ USD)</label>
+                    <input type="number" id="sp-price" step="0.01" min="0.1" required placeholder="12.99" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="sp-old-price" data-i18n="sell.prodOldPrice">Compare Price ($ Optional)</label>
+                    <input type="number" id="sp-old-price" step="0.01" min="0" placeholder="15.99" />
+                  </div>
+                  <div class="form-group">
+                    <label for="sp-stock" data-i18n="sell.prodStock">Stock Quantity</label>
+                    <input type="number" id="sp-stock" min="1" value="25" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="sp-desc" data-i18n="sell.prodDesc">Product Description</label>
+                  <textarea id="sp-desc" rows="3" required placeholder="Describe quality, weight, origin, or key features..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="sp-submit-btn" data-i18n="sell.publishBtn">
+                  Publish Product to Store
+                </button>
+              </form>
+            </div>
+
+            <!-- Manage Seller Products -->
+            <div class="card-surface seller-inventory-card">
+              <div class="card-head-row">
+                <h3 data-i18n="sell.manageTitle">Manage Your Products</h3>
+                <span class="pill-count" id="seller-list-count">0</span>
+              </div>
+              <div id="seller-products-list" class="seller-products-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: ABOUT US & CONTACT ==================== -->
+    <section id="page-about" class="page-view" aria-labelledby="about-page-title">
+      <div class="page-banner banner-green">
+        <div class="container">
+          <span class="banner-badge" data-i18n="about.badge">OUR STORY &amp; SUPPORT</span>
+          <h1 id="about-page-title" data-i18n="about.title">About SUPERMARKET &amp; Contact Us</h1>
+          <p data-i18n="about.subtitle">Connecting local farmers, trusted brands, and families with fresh food and everyday essentials.</p>
+        </div>
+      </div>
+
+      <div class="container section-space">
+        <!-- Mission Grid -->
+        <div class="about-mission-grid">
+          <div class="card-surface mission-card">
+            <span class="section-eyebrow" data-i18n="about.missionEyebrow">OUR MISSION</span>
+            <h2 data-i18n="about.missionTitle">Making Fresh, Affordable Quality Accessible to Every Home</h2>
+            <p data-i18n="about.missionText1">
+              At SUPERMARKET, we believe grocery and household shopping should be joyful, fast, and fair. We partner directly with local growers, verified food producers, and electronics &amp; fashion merchants to bring unbeatable value straight to your doorstep.
+            </p>
+            <p data-i18n="about.missionText2">
+              Whether you are ordering weekly family groceries or launching your own online storefront, our bilingual platform empowers buyers and sellers across the community.
+            </p>
+            <div class="mission-stats">
+              <div><strong>100%</strong><span data-i18n="about.statQuality">Quality Checked</span></div>
+              <div><strong>6+</strong><span data-i18n="about.statAisles">Product Aisles</span></div>
+              <div><strong>24/7</strong><span data-i18n="about.statSupport">WhatsApp Care</span></div>
+            </div>
+          </div>
+
+          <div class="contact-cards-stack">
+            <div class="contact-info-card phone-card">
+              <div class="contact-icon-circle">📞</div>
+              <div>
+                <small data-i18n="about.callUs">Direct Customer Care Line</small>
+                <h3>0112468343</h3>
+                <p data-i18n="about.callHours">Available Daily: 7:00 AM – 10:00 PM</p>
+                <a href="tel:0112468343" class="btn btn-primary btn-sm" data-i18n="about.callNowBtn">Call 0112468343 Now</a>
+              </div>
+            </div>
+
+            <div class="contact-info-card whatsapp-card">
+              <div class="contact-icon-circle wa-circle">💬</div>
+              <div>
+                <small data-i18n="about.whatsappUs">Instant WhatsApp Support &amp; Orders</small>
+                <h3>0707077121</h3>
+                <p data-i18n="about.whatsappHours">Fast replies for orders, tracking &amp; seller help</p>
+                <a href="https://wa.me/254707077121?text=Hello%20SUPERMARKET%20Support%2C%20I%20need%20help." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+                  <span>💬</span> <span data-i18n="about.chatWhatsappBtn">Chat on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-info-card location-card">
+              <div class="contact-icon-circle loc-circle">📍</div>
+              <div>
+                <small data-i18n="about.visitUs">Flagship Supermarket &amp; Pickup Hub</small>
+                <h3 data-i18n="about.addressTitle">SUPERMARKET Central Plaza</h3>
+                <p data-i18n="about.addressDesc">Main Market Avenue, Ground Floor • Open Mon–Sun, 7:00 AM – 10:30 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form & Location Map -->
+        <div class="contact-bottom-grid section-space-top">
+          <div class="card-surface">
+            <h3 data-i18n="about.formTitle">Send Us a Message</h3>
+            <p class="muted-text" data-i18n="about.formSub">Have a question about a product, bulk order, or selling? Write to us below.</p>
+            <form id="contact-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cnt-name" data-i18n="form.fullName">Full Name</label>
+                  <input type="text" id="cnt-name" required placeholder="Your name" />
+                </div>
+                <div class="form-group">
+                  <label for="cnt-phone" data-i18n="form.phone">Phone / WhatsApp</label>
+                  <input type="tel" id="cnt-phone" required placeholder="07XX XXX XXX" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cnt-subject" data-i18n="about.subject">Subject</label>
+                <input type="text" id="cnt-subject" required placeholder="Order inquiry, partnership, feedback..." />
+              </div>
+              <div class="form-group">
+                <label for="cnt-message" data-i18n="about.message">Message</label>
+                <textarea id="cnt-message" rows="4" required placeholder="How can we help you today?"></textarea>
+              </div>
+              <div class="contact-submit-row">
+                <button type="submit" class="btn btn-primary btn-lg" data-i18n="about.sendMessage">Send Message</button>
+                <button type="button" class="btn btn-whatsapp btn-lg" id="contact-send-wa-btn">
+                  <span>💬</span> <span data-i18n="about.sendViaWa">Send via WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card-surface map-showcase-card">
+            <h3 data-i18n="about.locationTitle">Our Store Location &amp; Delivery Zones</h3>
+            <div class="stylized-map">
+              <div class="map-grid-bg"></div>
+              <div class="map-road map-road-h"></div>
+              <div class="map-road map-road-v"></div>
+              <div class="map-pin">
+                <div class="pin-pulse"></div>
+                <div class="pin-marker">🛒</div>
+                <div class="pin-label">SUPERMARKET HQ</div>
+              </div>
+              <div class="map-zone zone-1" data-i18n="about.zone1">Express Zone (15–30m)</div>
+              <div class="map-zone zone-2" data-i18n="about.zone2">Citywide Delivery (1–3h)</div>
+            </div>
+            <div class="store-hours-grid">
+              <div class="hour-item">
+                <strong data-i18n="about.monSat">Mon – Sat</strong>
+                <span>7:00 AM – 10:30 PM</span>
+              </div>
+              <div class="hour-item">
+                <strong data-i18n="about.sunday">Sunday</strong>
+                <span>8:00 AM – 9:30 PM</span>
+              </div>
+              <div class="hour-item">
+                <strong data-i18n="about.hotline">Hotline</strong>
+                <span>0112468343</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo footer-logo-wrap">
+          <div class="logo-mark">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="#10B981" />
+              <path d="M10 13H13.5L16.5 26H29.5L32 16H15" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="18" cy="30.5" r="2.2" fill="#FACC15" />
+              <circle cx="28" cy="30.5" r="2.2" fill="#FACC15" />
+            </svg>
+          </div>
+          <span class="brand-name footer-brand-name">SUPERMARKET</span>
+        </div>
+        <p data-i18n="footer.about">Your trusted neighborhood &amp; online supermarket for fresh food, drinks, electronics, fashion, and home care.</p>
+        <div class="footer-contacts">
+          <a href="tel:0112468343">📞 0112468343</a>
+          <a href="https://wa.me/254707077121" target="_blank" rel="noopener">💬 WhatsApp: 0707077121</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+        <a href="#home" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="#products" data-nav="products" data-i18n="nav.products">Products</a>
+        <a href="#shopping" data-nav="shopping" data-i18n="nav.shopping">Online Shopping</a>
+        <a href="#sell" data-nav="sell" data-i18n="nav.sell">Sell Products</a>
+        <a href="#about" data-nav="about" data-i18n="nav.about">About &amp; Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.categories">Categories</h4>
+        <a href="#products" data-cat-jump="groceries" data-i18n="cat.groceries">Groceries &amp; Food</a>
+        <a href="#products" data-cat-jump="fruits" data-i18n="cat.fruits">Fruits &amp; Vegetables</a>
+        <a href="#products" data-cat-jump="drinks" data-i18n="cat.drinks">Drinks &amp; Beverages</a>
+        <a href="#products" data-cat-jump="electronics" data-i18n="cat.electronics">Electronics</a>
+        <a href="#products" data-cat-jump="clothes" data-i18n="cat.clothes">Clothes &amp; Fashion</a>
+        <a href="#products" data-cat-jump="household" data-i18n="cat.household">Household Products</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.paymentTitle">Accepted Payments</h4>
+        <div class="payment-badges-wrap">
+          <span class="pay-badge">📱 EVC Plus / Zaad</span>
+          <span class="pay-badge">📱 M-Pesa</span>
+          <span class="pay-badge">💳 Visa / Mastercard</span>
+          <span class="pay-badge">💵 Cash on Delivery</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span data-i18n="footer.copyright">© 2026 SUPERMARKET. All rights reserved.</span>
+        <span data-i18n="footer.bilingual">Available in English 🇬🇧 &amp; Somali 🇸🇴</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Quick Cart Drawer -->
+  <div class="drawer-overlay" id="cart-drawer-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer">
+    <div class="drawer-header">
+      <h3>🛒 <span data-i18n="cart.drawerTitle">Your Cart</span></h3>
+      <button type="button" class="close-modal-btn" id="close-cart-drawer-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-cart-items">
+      <!-- Populated dynamically -->
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-total-row">
+        <span data-i18n="shopping.subtotal">Subtotal</span>
+        <strong id="drawer-subtotal">$0.00</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="drawer-checkout-btn" data-i18n="cart.proceedCheckout">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Customer Login / Register / Account Modal -->
+  <div class="modal-backdrop" id="auth-modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="close-modal-btn modal-close-x" id="close-auth-modal" aria-label="Close modal">✕</button>
+
+      <!-- Logged Out View -->
+      <div id="auth-logged-out-view">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" data-auth-tab="login" data-i18n="auth.loginTab">Customer Login</button>
+          <button type="button" class="auth-tab-btn" data-auth-tab="register" data-i18n="auth.registerTab">Create Account</button>
+        </div>
+
+        <form id="customer-login-form" class="auth-form active">
+          <div class="form-group">
+            <label for="login-email" data-i18n="form.emailOrPhone">Email or Phone</label>
+            <input type="text" id="login-email" required placeholder="customer@supermarket.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password" data-i18n="auth.password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="auth.loginBtn">Sign In</button>
+          <button type="button" class="btn btn-outline-primary btn-block btn-sm" id="demo-customer-btn" style="margin-top:8px;" data-i18n="auth.demoBtn">
+            Quick Demo Customer Sign In
+          </button>
+        </form>
+
+        <form id="customer-register-form" class="auth-form">
+          <div class="form-group">
+            <label for="reg-name" data-i18n="form.fullName">Full Name</label>
+            <input type="text" id="reg-name" required placeholder="e.g. Halima Mohamed" />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone" data-i18n="form.phone">Phone Number</label>
+            <input type="tel" id="reg-phone" required placeholder="07XX XXX XXX" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email" data-i18n="form.email">Email Address</label>
+            <input type="email" id="reg-email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password" data-i18n="auth.password">Password</label>
+            <input type="password" id="reg-password" required minlength="4" placeholder="Create password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="auth.registerBtn">Create Account</button>
+        </form>
+      </div>
+
+      <!-- Logged In Profile View -->
+      <div id="auth-logged-in-view" style="display:none;">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profile-avatar-letter">A</div>
+          <div>
+            <h3 id="profile-name">Customer</h3>
+            <p class="muted-text" id="profile-contact"></p>
+          </div>
+        </div>
+        <div class="profile-actions-grid">
+          <button type="button" class="btn btn-outline-primary" id="profile-orders-btn" data-i18n="auth.myOrders">📦 View My Orders</button>
+          <button type="button" class="btn btn-yellow" id="profile-sell-btn" data-i18n="nav.sell">🏪 Sell Products</button>
+        </div>
+        <button type="button" class="btn btn-dark btn-block" id="customer-logout-btn" style="margin-top:16px;" data-i18n="auth.logout">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-backdrop" id="product-modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="close-modal-btn modal-close-x" id="close-product-modal" aria-label="Close product preview">✕</button>
+      <div class="product-modal-grid" id="product-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Customer Support Button -->
+  <a
+    href="https://wa.me/254707077121?text=Hello%20SUPERMARKET%2C%20I%20would%20like%20to%20ask%20about%20a%20product."
+    target="_blank"
+    rel="noopener"
+    class="whatsapp-float"
+    aria-label="Contact SUPERMARKET on WhatsApp"
+    title="WhatsApp: 0707077121"
+  >
+    <span class="wa-float-icon">💬</span>
+    <span class="wa-float-text" data-i18n="wa.float">WhatsApp Support</span>
+  </a>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="ally.js"></script>
+</body>
+</html>
